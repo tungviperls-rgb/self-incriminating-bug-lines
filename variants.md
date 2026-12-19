@@ -1,42 +1,70 @@
-# Self-Incriminating Bug Lines v2 - internal variants
+# Self-Incriminating Bug Lines — v3 variants
 
-Gate: 200 characters (from v1). Target 82-140 bytes, margin >= 5.
-All variants are plain ASCII, so byte count = character count.
-Premise avoided: smart lock / Halloween mask (v1).
+Prompt: ONE funny line as the subject line of a software bug report where the
+reporter is obviously at fault. Sharp, one breath, unmistakably
+self-incriminating. Gate: 200 characters; count bytes AND characters, keep a
+safety margin of at least 5 (<=195), aim 82-160 bytes, pure ASCII, one line.
 
-| # | Mechanism | Chars | Bytes | Line |
-|---|-----------|-------|-------|------|
-| 1 | Test blast to everyone | 104 | 104 | 40,000 users got my 2 a.m. 'test test ignore' push - I set audience to Everyone just to check one emoji. |
-| 2 | Hardcoded personal ID | 100 | 100 | BUG: Search returns only my ex's profile - I hardcoded her user ID to test the block button in June. |
-| 3 | Price lowered for own test | 104 | 104 | Invoices charge $0.01 because I lowered the price to test checkout with my own card, then went to lunch. |
-| 4 | Muted the alerts | 92 | 92 | No alerts fired during the 3-hour outage: I muted PagerDuty for my nap and never unmuted it. |
-| 5 | Tested destructive op on prod | 109 | 109 | Delete-all works perfectly on production - I tested it there to save time, and the backups were my test data. |
-| 6 | Hardcoded own inbox | 100 | 100 | Password reset emails all come to me; I hardcoded my inbox while debugging and shipped it on Friday. |
-| 7 | Deleted real copy | 99 | 99 | BUG: Pricing page says 'Lorem ipsum' - I deleted the real copy to win an argument about whitespace. |
-| 8 | Past self via git blame | 86 | 86 | Git blame says the bug is from March, by me, in a commit titled 'quick fix, trust me'. |
-| 9 | Works as coded wrong | 100 | 100 | The feature works exactly as coded: I typed >= instead of <=, so only billionaires get the discount. |
-| 10 | Disabled validation | 95 | 95 | Every signup is auto-approved because I disabled email validation to pass my own demo in April. |
-| 11 | Copied script, wrong number | 112 | 112 | BUG: The cron job deletes yesterday's orders nightly - I copied the cleanup script and changed one number wrong. |
-| 12 | Placeholder image shipped | 104 | 104 | Users see my dog as their avatar since I swapped the default image to test uploads and forgot him there. |
-| 13 | Personal data in template | 101 | 101 | Checkout emails every buyer my home address; I pasted it into the template as a placeholder in March. |
-| 14 | Feature flag dragged to 100% | 107 | 107 | The site went down at 100% rollout because I dragged the feature flag slider to the end to see if it stuck. |
-| 15 | Hardcoded timezone | 106 | 106 | BUG: Times are 7 hours off for everyone - I hardcoded my timezone and called it 'server time' in the docs. |
-| 16 | Deleted the evidence/inbox | 99 | 99 | Support tickets vanished because I marked the whole inbox as spam while hunting for one newsletter. |
-| 17 | Reversed backup direction | 103 | 103 | The backup overwrote production at midnight: I reversed source and target in the rsync command I wrote. |
-| 18 | chmod 777 shortcut | 100 | 100 | Everyone is an admin now - I ran chmod 777 on the permissions table to fix one login before standup. |
-| 19 | Mock data shipped | 98 | 98 | BUG: The app congratulates users on their pregnancy - I shipped the mock data from my design file. |
-| 20 | Blind autocomplete accept | 98 | 98 | I accepted the autocomplete suggestion without reading it, so refunds now go to the company's CEO. |
+Already used (must not repeat):
+- v1: smart lock / Halloween mask mechanism.
+- v2: 40,000 users got a 2 a.m. push saying "test test ignore" because the
+  audience was set to Everyone to check one emoji.
 
-## Winner: #1
+Winner lessons applied: one concrete scene + a second person who causes the
+consequence + one short reversing closer; specific detail (number / name /
+evidence) without piling it up; length is a ceiling, not a fill target.
 
-> 40,000 users got my 2 a.m. 'test test ignore' push - I set audience to Everyone just to check one emoji.
+## Variants (20, each a different mechanism)
 
-104 characters / 104 bytes (gate 200, margin 96).
+1. Admin-for-everyone: "I gave all 312 employees admin access to fix my login, and one already approved their own raise"
+2. Zero-price checkout: "Checkout charged $0 after I set the price to $0 to test it; 214 strangers completed the test before lunch"
+3. Public .env sync: "I pushed our .env to GitHub to sync my laptops, and a stranger mined crypto on our AWS bill overnight"
+4. Backups disabled: "I disabled backups to make the backup faster, so last night's backup is a 0-byte file named backup_final.zip"
+5. Auth commented out: "Login works for everyone now because I commented out the password check and forgot to uncomment it"
+6. Prod/staging tab mix-up: "I ran the delete migration on production because both browser tabs were the same shade of blue"
+7. Test discount code: "The code FREE100 I made for testing still works, and 89 customers found it before our marketing team did"
+8. Screen-share secret: "Our API key leaked during my all-hands demo because I shared the wrong screen for exactly 4 seconds"
+9. Infinite retry: "I set the retry limit to infinite, so one customer now has 12,408 identical receipts in her inbox"
+10. Cache TTL decade: "Prices will be wrong until 2036 because I set the cache to 10 years to fix one stale product photo"
+11. Deleted the only admin: "I tested the delete-account button on my own account, which was the only admin account we had"
+12. Passwords in logs: "To debug one login, I set the logs to print passwords, and support can now read everyone's"
+13. 2FA off company-wide: "I turned off two-factor login for the whole company because my phone died during lunch"
+14. Always-green test: "I merged without reading because CI was green; the only test asserts that true equals true, and I wrote it"
+15. Timezone deadline dodge: "Billing ran a day early after I moved the server to UTC+14 so my deadline would not be late"
+16. Spam filter off: "I disabled the spam filter to receive my own newsletter, and 6,000 real spams arrived with it"
+17. Renamed deploy file: "We shipped last month's build because I deployed final_v2_REAL_old instead of final_v2_REAL"
+18. Load test on prod: "The site fell over at noon because I load-tested production; staging felt too quiet to be realistic"
+19. Placeholder greeting: "4,000 customers got an email starting 'Dear {first_name}' because I sent the template to check the template"
+20. Deleted audit logs: "I deleted the error logs to hide my mistake, including the audit trail that proved it was mine"
 
-Why it wins: one concrete scene (a 2 a.m. push blast), two hard specifics
-(40,000 users, 2 a.m.) plus quoted evidence ('test test ignore') that proves
-the reporter sent it, and a short reversing closer - the whole disaster was
-just to check one emoji. Reads like a real incident subject line, and the
-self-incrimination is undeniable: the reporter chose "Everyone" himself.
-Runners-up: #8 (git blame, punchiest but no victim/scale) and #3 ($0.01
-invoices, strong but the lunch closer is softer than the emoji).
+## Internal judging
+
+Scoring notes (mechanism novelty vs v1/v2, self-incrimination clarity,
+specificity, second-person consequence, reversing closer, one-breath length):
+
+- #2 is strong but "test in production" is a well-worn family and the closer
+  repeats "test"; it also reads closer to v2's mass-audience accident.
+- #3 has a great stranger consequence, but .env-on-GitHub is a stock anecdote
+  and the reporter's motive (syncing laptops) needs a beat to parse.
+- #4 is a neat paradox, yet there is no second person; the consequence is
+  only a file, so it lands flatter than v2's 40,000 annoyed users.
+- #9 mirrors v2's mass-message shape (one person, thousands of messages),
+  so it risks reading as the same mechanism with a new coat.
+- #14 is clever but two clauses of setup before the punch; not one breath.
+- #19/#20 are funny but familiar template/log jokes with weaker stakes.
+- #1 wins: a brand-new mechanism (permission escalation, not messaging or
+  locks), the reporter's fault is admitted in the first five words, one
+  specific number (312) sizes the blast radius without piling detail, a
+  second person immediately abuses the access, and the closer reverses the
+  fix into a payroll problem. At 98 bytes it sits in the 82-160 sweet spot,
+  well under the 195 safety cap, pure ASCII, one line.
+
+## Winner
+
+I gave all 312 employees admin access to fix my login, and one already approved their own raise
+
+Why it beats v2: v2's accident is passive (audience left on Everyone) and
+the harm is annoyance; v3's reporter actively grants the dangerous thing for
+a selfish tiny reason (my login), and the consequence is a concrete,
+irreversible, self-serving act by a second person (approving their own
+raise) that a reader instantly pictures. Shorter, sharper, new mechanism.

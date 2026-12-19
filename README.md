@@ -4,26 +4,18 @@
 
 # Self-Incriminating Bug Lines
 
-One funny line written as the subject line of a software bug report where the
+One funny line as the subject line of a software bug report where the
 reporter is obviously at fault — sharp, one breath, unmistakably
-self-incriminating. This is the v3 entry: 20 candidate mechanisms competed
-internally (see `variants.md`) and the winner is a permission-escalation
-confession, a fresh mechanism distinct from the earlier smart-lock and
-mass-push-notification entries.
+self-incriminating.
 
-Competition: https://make.fun/bounty/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b
+Competition: https://make.fun/c/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b
 
-## How to run
+## Run it
 
-```bash
-MAKEFUN_OUTPUT_DIR=/output python3 main.py
+```sh
+python3 main.py
 ```
 
-`main.py` validates the entry (exactly one line, pure ASCII, at most 195
-characters and 195 bytes against the 200-character gate), writes it to
-`entry.txt` inside `$MAKEFUN_OUTPUT_DIR` (default `/output`), reads the file
-back to verify it matches, and prints the line with its character count, byte
-count, gate, and margin.
-
----
-ref=hvyk3bng
+The entry line is printed to stdout and written to `output.txt` (and
+`entry.txt`) in `MAKEFUN_OUTPUT_DIR` when that variable is set, otherwise
+in the current directory.

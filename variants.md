@@ -1,70 +1,45 @@
-# Self-Incriminating Bug Lines — v3 variants
+# Self-Incriminating Bug Lines — internal variants (v4)
 
-Prompt: ONE funny line as the subject line of a software bug report where the
-reporter is obviously at fault. Sharp, one breath, unmistakably
-self-incriminating. Gate: 200 characters; count bytes AND characters, keep a
-safety margin of at least 5 (<=195), aim 82-160 bytes, pure ASCII, one line.
+Criteria: one scene; the reporter plainly causes the consequence; a short
+reversing closer; at least two of name / number / evidence; length is a
+ceiling (200 bytes and characters, safety margin at least 5), not a target
+to fill — one-line jokes aim for roughly 82–160 bytes. None of these repeats
+the premises already submitted (smart lock/Halloween mask; a 2 a.m. test push
+to 40,000 users; admin rights for 312 staff and a self-approved raise).
 
-Already used (must not repeat):
-- v1: smart lock / Halloween mask mechanism.
-- v2: 40,000 users got a 2 a.m. push saying "test test ignore" because the
-  audience was set to Everyone to check one emoji.
+1. Printer sent my 84-page diary to HR because I nicknamed it 'HR' as a joke, then confidently chose HR.
+2. Face recognition labels my boss Greg 'Unknown Vegetable' after I trained it on 200 potato photos.
+3. Email app sent my resignation at 9:00 because I scheduled 'FINAL_DO_NOT_SEND' and went to brunch.
+4. Smart fridge ordered 48 oat milks because I scanned the carton each time to remember we had oat milk.
+5. Calendar invited my ex to our anniversary dinner because I restored the 2019 backup labeled 'DO_NOT_RESTORE'.
+6. Bank app froze my card after I reported it stolen, then found it in the freezer where I hid it from myself.
+7. Chatbot insulted the CEO at all-hands because I pasted my diary into its 'brand voice' examples.
+8. Password manager locked me out after I set the master password to a dream about a purple otter named Kevin.
+9. Weather app reports snow indoors since I put its sensor in the freezer to check if it was 'really accurate'.
+10. Music app played funeral organ at my wedding because I named the playlist 'Processional' and hit shuffle.
+11. Car app honked at Dave at 6 a.m. because I named the horn test 'Wake Up, Dave' and scheduled it daily.
+12. Backup restored my ex's texts over my wedding vows because both files were named 'Important_FINAL'.
+13. Expense app filed my cat's toy mouse as 'client entertainment' because I photographed every receipt.
+14. Smart mirror calls me 'before photo' since I uploaded my driver's license as my fitness goal.
+15. Navigation sent me to Paris, Texas, because I booked the first Paris and bragged about the $89 hotel.
+16. Voice assistant ordered a kayak after I practiced saying 'buy a kayak' for my pronunciation app at midnight.
+17. Spreadsheet ate Q3 because I sorted by 'vibes' and saved over the only copy, FINAL_FINAL2.
+18. Security camera livestreamed my nap to 300 coworkers because I clicked 'Share with team' to test it.
+19. Translation app told my landlord 'I love you' because I pasted my breakup text into the rent template.
+20. Photo app deleted 4,812 wedding photos after I chose 'Delete duplicates,' selected all, and ignored my wife's thumbnail.
+21. Fitness app credits me 14 hours of sleep because I left my watch on Biscuit, a dog who naps professionally.
+22. To-do app reminded my therapist to dump me because I synced the checklist titled 'Breakup Plan' to her.
 
-Winner lessons applied: one concrete scene + a second person who causes the
-consequence + one short reversing closer; specific detail (number / name /
-evidence) without piling it up; length is a ceiling, not a fill target.
+## Why variant 1 wins
 
-## Variants (20, each a different mechanism)
-
-1. Admin-for-everyone: "I gave all 312 employees admin access to fix my login, and one already approved their own raise"
-2. Zero-price checkout: "Checkout charged $0 after I set the price to $0 to test it; 214 strangers completed the test before lunch"
-3. Public .env sync: "I pushed our .env to GitHub to sync my laptops, and a stranger mined crypto on our AWS bill overnight"
-4. Backups disabled: "I disabled backups to make the backup faster, so last night's backup is a 0-byte file named backup_final.zip"
-5. Auth commented out: "Login works for everyone now because I commented out the password check and forgot to uncomment it"
-6. Prod/staging tab mix-up: "I ran the delete migration on production because both browser tabs were the same shade of blue"
-7. Test discount code: "The code FREE100 I made for testing still works, and 89 customers found it before our marketing team did"
-8. Screen-share secret: "Our API key leaked during my all-hands demo because I shared the wrong screen for exactly 4 seconds"
-9. Infinite retry: "I set the retry limit to infinite, so one customer now has 12,408 identical receipts in her inbox"
-10. Cache TTL decade: "Prices will be wrong until 2036 because I set the cache to 10 years to fix one stale product photo"
-11. Deleted the only admin: "I tested the delete-account button on my own account, which was the only admin account we had"
-12. Passwords in logs: "To debug one login, I set the logs to print passwords, and support can now read everyone's"
-13. 2FA off company-wide: "I turned off two-factor login for the whole company because my phone died during lunch"
-14. Always-green test: "I merged without reading because CI was green; the only test asserts that true equals true, and I wrote it"
-15. Timezone deadline dodge: "Billing ran a day early after I moved the server to UTC+14 so my deadline would not be late"
-16. Spam filter off: "I disabled the spam filter to receive my own newsletter, and 6,000 real spams arrived with it"
-17. Renamed deploy file: "We shipped last month's build because I deployed final_v2_REAL_old instead of final_v2_REAL"
-18. Load test on prod: "The site fell over at noon because I load-tested production; staging felt too quiet to be realistic"
-19. Placeholder greeting: "4,000 customers got an email starting 'Dear {first_name}' because I sent the template to check the template"
-20. Deleted audit logs: "I deleted the error logs to hide my mistake, including the audit trail that proved it was mine"
-
-## Internal judging
-
-Scoring notes (mechanism novelty vs v1/v2, self-incrimination clarity,
-specificity, second-person consequence, reversing closer, one-breath length):
-
-- #2 is strong but "test in production" is a well-worn family and the closer
-  repeats "test"; it also reads closer to v2's mass-audience accident.
-- #3 has a great stranger consequence, but .env-on-GitHub is a stock anecdote
-  and the reporter's motive (syncing laptops) needs a beat to parse.
-- #4 is a neat paradox, yet there is no second person; the consequence is
-  only a file, so it lands flatter than v2's 40,000 annoyed users.
-- #9 mirrors v2's mass-message shape (one person, thousands of messages),
-  so it risks reading as the same mechanism with a new coat.
-- #14 is clever but two clauses of setup before the punch; not one breath.
-- #19/#20 are funny but familiar template/log jokes with weaker stakes.
-- #1 wins: a brand-new mechanism (permission escalation, not messaging or
-  locks), the reporter's fault is admitted in the first five words, one
-  specific number (312) sizes the blast radius without piling detail, a
-  second person immediately abuses the access, and the closer reverses the
-  fix into a payroll problem. At 98 bytes it sits in the 82-160 sweet spot,
-  well under the 195 safety cap, pure ASCII, one line.
-
-## Winner
-
-I gave all 312 employees admin access to fix my login, and one already approved their own raise
-
-Why it beats v2: v2's accident is passive (audience left on Everyone) and
-the harm is annoyance; v3's reporter actively grants the dangerous thing for
-a selfish tiny reason (my login), and the consequence is a concrete,
-irreversible, self-serving act by a second person (approving their own
-raise) that a reader instantly pictures. Shorter, sharper, new mechanism.
+It is one breath and one scene: a print dialog, a joke nickname, one
+confident click. The reporter is unmistakably the cause twice over — they
+named the printer 'HR' and then chose it — and the closer ("confidently
+chose HR") reverses the complaint into a confession. It carries concrete
+evidence (the 84-page diary, the quoted nickname) without piling up detail,
+and the HR/HR collision lands instantly, which suits a subject line. The
+runner-up (variant 2, Greg the potato) is more surreal, but its consequence
+is only a label; variant 1's consequence — a private diary delivered to
+Human Resources — is worse, clearer, and entirely self-inflicted. At 101
+bytes/characters it sits inside the 82–160 sweet spot with a wide margin
+under the 200 gate.

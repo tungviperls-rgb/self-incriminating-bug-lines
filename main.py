@@ -1,63 +1,53 @@
-#!/usr/bin/env python3
-"""Self-Incriminating Bug Lines (v3) — write the winning one-liner.
+"""Self-Incriminating Bug Lines entry.
 
-The entry is a single bug-report subject line where the reporter is
-obviously at fault. It is written to entry.txt inside $MAKEFUN_OUTPUT_DIR
-(default /output), never next to this source file.
+Prints one bug-report subject line in which the reporter is obviously at
+fault, and writes it to the grader-provided output directory.
 """
 
 import os
-import sys
+import stat
 from pathlib import Path
 
 ENTRY = (
-    "I gave all 312 employees admin access to fix my login, "
-    "and one already approved their own raise"
+    "Printer sent my 84-page diary to HR because I nicknamed it 'HR' "
+    "as a joke, then confidently chose HR."
 )
 
-GATE = 200          # competition character gate
-SAFETY_CAP = 195    # gate minus a margin of at least 5
+# Competition gate: 200 bytes and 200 characters; keep a safety margin.
+MAX_BYTES = 195
+MAX_CHARS = 195
 
 
-def validate(entry: str) -> tuple[int, int]:
-    """Return (chars, bytes) after enforcing every entry rule."""
-    if not entry:
-        raise ValueError("entry must not be empty")
-    if "\n" in entry or "\r" in entry:
-        raise ValueError("entry must be exactly one line")
-    if not entry.isascii():
-        raise ValueError("entry must be pure ASCII")
-    chars = len(entry)
-    byte_count = len(entry.encode("utf-8"))
-    if chars > SAFETY_CAP:
-        raise ValueError(f"entry is {chars} chars, over the {SAFETY_CAP} safety cap")
-    if byte_count > SAFETY_CAP:
-        raise ValueError(f"entry is {byte_count} bytes, over the {SAFETY_CAP} safety cap")
-    return chars, byte_count
+def check_gate(text: str) -> None:
+    """Fail loudly if the entry ever drifts over the gate."""
+    byte_count = len(text.encode("utf-8"))
+    char_count = len(text)
+    if byte_count > MAX_BYTES or char_count > MAX_CHARS:
+        raise ValueError(
+            f"entry over gate: {byte_count} bytes, {char_count} characters"
+        )
 
 
-def main() -> int:
-    chars, byte_count = validate(ENTRY)
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_path = output_dir / "entry.txt"
-    output_path.write_text(ENTRY + "\n", encoding="utf-8")
+def output_dir() -> Path:
+    """Where the grader wants output; never beside this (read-only) code."""
+    configured = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    return Path(configured) if configured else Path.cwd()
 
-    # Round-trip check: what landed on disk must be exactly the entry,
-    # one line, so a grader reading entry.txt sees the validated text.
-    written = output_path.read_text(encoding="utf-8")
-    if written != ENTRY + "\n":
-        raise ValueError(f"entry.txt mismatch: wrote {ENTRY!r}, read back {written!r}")
-    validate(written.rstrip("\n"))
 
+def main() -> None:
+    check_gate(ENTRY)
+    target_dir = output_dir()
+    target_dir.mkdir(parents=True, exist_ok=True)
+    for name in ("output.txt", "entry.txt"):
+        path = target_dir / name
+        # Write atomically via a sibling temp file so a grader never reads
+        # a half-written entry, and set 0644 before the file becomes visible.
+        tmp_path = target_dir / (name + ".tmp")
+        tmp_path.write_text(ENTRY + "\n", encoding="utf-8")
+        tmp_path.chmod(stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+        tmp_path.replace(path)
     print(ENTRY)
-    print(f"chars: {chars}")
-    print(f"bytes: {byte_count}")
-    print(f"gate: {GATE}")
-    print(f"margin: {GATE - max(chars, byte_count)}")
-    print(f"wrote: {output_path}")
-    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

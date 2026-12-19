@@ -8,14 +8,15 @@ One funny line as the subject line of a software bug report where the
 reporter is obviously at fault — sharp, one breath, unmistakably
 self-incriminating.
 
-Competition: https://make.fun/c/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b
+Competition: https://make.fun/bounty/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b
 
-## Run it
+## Run
 
 ```sh
 python3 main.py
 ```
 
-The entry line is printed to stdout and written to `output.txt` (and
-`entry.txt`) in `MAKEFUN_OUTPUT_DIR` when that variable is set, otherwise
-in the current directory.
+Prints the entry line to stdout. If `MAKEFUN_OUTPUT_DIR` is set, the
+line is also written to `entry.txt` and `output.txt` in that directory.
+The script checks the line against the 200 character/byte gate (with a
+safety margin) before printing.

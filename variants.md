@@ -1,45 +1,51 @@
-# Self-Incriminating Bug Lines — internal variants (v4)
+# Self-Incriminating Bug Lines — internal variants (v5)
 
 Criteria: one scene; the reporter plainly causes the consequence; a short
 reversing closer; at least two of name / number / evidence; length is a
 ceiling (200 bytes and characters, safety margin at least 5), not a target
 to fill — one-line jokes aim for roughly 82–160 bytes. None of these repeats
-the premises already submitted (smart lock/Halloween mask; a 2 a.m. test push
-to 40,000 users; admin rights for 312 staff and a self-approved raise).
+a premise already submitted in v1–v4, and each uses a different mechanism.
 
-1. Printer sent my 84-page diary to HR because I nicknamed it 'HR' as a joke, then confidently chose HR.
-2. Face recognition labels my boss Greg 'Unknown Vegetable' after I trained it on 200 potato photos.
-3. Email app sent my resignation at 9:00 because I scheduled 'FINAL_DO_NOT_SEND' and went to brunch.
-4. Smart fridge ordered 48 oat milks because I scanned the carton each time to remember we had oat milk.
-5. Calendar invited my ex to our anniversary dinner because I restored the 2019 backup labeled 'DO_NOT_RESTORE'.
-6. Bank app froze my card after I reported it stolen, then found it in the freezer where I hid it from myself.
-7. Chatbot insulted the CEO at all-hands because I pasted my diary into its 'brand voice' examples.
-8. Password manager locked me out after I set the master password to a dream about a purple otter named Kevin.
-9. Weather app reports snow indoors since I put its sensor in the freezer to check if it was 'really accurate'.
-10. Music app played funeral organ at my wedding because I named the playlist 'Processional' and hit shuffle.
-11. Car app honked at Dave at 6 a.m. because I named the horn test 'Wake Up, Dave' and scheduled it daily.
-12. Backup restored my ex's texts over my wedding vows because both files were named 'Important_FINAL'.
-13. Expense app filed my cat's toy mouse as 'client entertainment' because I photographed every receipt.
-14. Smart mirror calls me 'before photo' since I uploaded my driver's license as my fitness goal.
-15. Navigation sent me to Paris, Texas, because I booked the first Paris and bragged about the $89 hotel.
-16. Voice assistant ordered a kayak after I practiced saying 'buy a kayak' for my pronunciation app at midnight.
-17. Spreadsheet ate Q3 because I sorted by 'vibes' and saved over the only copy, FINAL_FINAL2.
-18. Security camera livestreamed my nap to 300 coworkers because I clicked 'Share with team' to test it.
-19. Translation app told my landlord 'I love you' because I pasted my breakup text into the rent template.
-20. Photo app deleted 4,812 wedding photos after I chose 'Delete duplicates,' selected all, and ignored my wife's thumbnail.
-21. Fitness app credits me 14 hours of sleep because I left my watch on Biscuit, a dog who naps professionally.
-22. To-do app reminded my therapist to dump me because I synced the checklist titled 'Breakup Plan' to her.
+1. Bank app sends $500 to my bookie every Friday because I renamed him 'Mom' so my wife won't question it.
+2. Office elevator announces my $92,000 salary because I tested its voice on payroll.csv, then saved that as the greeting.
+3. Transcript has me calling Dave 'a human loading spinner' because I enabled captions to prove they were inaccurate.
+4. Delivery app tipped our driver $200 because I typed my weight in the tip box and hit confirm so nobody would see it.
+5. Moderation bot banned me for life because I reported my own alt account 47 times to prove it never reads reports.
+6. My out-of-office replied 'new phone who dis' to the CEO because I copied a meme and set it for 14 days.
+7. GPS keeps routing me past my ex's house because I saved it as 'Home' and never told my car we broke up.
+8. Smart scale posted my weight to the family group because I named the leaderboard 'accountability' and added Grandma.
+9. Notes app read my breakup speech aloud at dinner because I titled it 'Toast' and tapped play to check the timing.
+10. Home camera sent my landlord 212 clips of me dancing because I labeled him the emergency contact for motion alerts.
+11. Password resets go to my ex because I made her my recovery contact during our 'forever' phase back in 2019.
+12. My watch called 911 during karaoke because I set fall detection to extra sensitive, then performed the drop.
+13. Calendar declined my own wedding because I blocked 'no meetings, no exceptions' and invited myself to test it.
+14. Doorbell greets my landlord as 'the enemy' because I labeled his face that way and forgot to mute announcements.
+15. Voice assistant calls my ex every Sunday because I named the reminder 'closure' and set it to repeat forever.
+16. Spam filter ate my job offer because I trained it on every email saying 'opportunity' after my crypto phase.
+17. Photos app made a memorial slideshow for Dad because I labeled his nap photos 'gone too soon' as a joke.
+18. Fitness app shares my 3 a.m. fridge raids with my trainer because I named the challenge 'No Secrets' and invited him.
+
+## Scoring (top contenders, out of 10 per axis)
+
+| # | Instant clarity | Self-incrimination | Concrete detail | Closer reversal | Total |
+|---|---|---|---|---|---|
+| 1 | 10 | 10 | 9 | 10 | 39 |
+| 2 | 9 | 9 | 10 | 8 | 36 |
+| 3 | 9 | 9 | 9 | 9 | 36 |
+| 4 | 9 | 10 | 8 | 8 | 35 |
+| 5 | 9 | 10 | 8 | 8 | 35 |
+| 9 | 9 | 9 | 8 | 8 | 34 |
 
 ## Why variant 1 wins
 
-It is one breath and one scene: a print dialog, a joke nickname, one
-confident click. The reporter is unmistakably the cause twice over — they
-named the printer 'HR' and then chose it — and the closer ("confidently
-chose HR") reverses the complaint into a confession. It carries concrete
-evidence (the 84-page diary, the quoted nickname) without piling up detail,
-and the HR/HR collision lands instantly, which suits a subject line. The
-runner-up (variant 2, Greg the potato) is more surreal, but its consequence
-is only a label; variant 1's consequence — a private diary delivered to
-Human Resources — is worse, clearer, and entirely self-inflicted. At 101
-bytes/characters it sits inside the 82–160 sweet spot with a wide margin
-under the 200 gate.
+One breath, one scene, and the confession is total: the reporter did not
+just mislabel a contact, he disguised his bookie as 'Mom' precisely so his
+wife would not question the money — the cover-up is the bug. It carries
+three concrete anchors ($500, every Friday, the quoted alias 'Mom') plus a
+second person with real stakes (the wife), and the closer reverses the
+complaint into an admission of motive. Against v4's printer/HR nickname
+collision, this raises the human stakes: v4's reporter made a careless joke
+that backfired, while v5's reporter built a deliberate deception that worked
+exactly as designed — which is funnier, more unmistakably self-incriminating,
+and lands in a single read as a subject line. At 103 bytes/characters it
+sits inside the 82–160 sweet spot with a wide margin under the 200 gate.

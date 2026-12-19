@@ -9,8 +9,8 @@ import stat
 from pathlib import Path
 
 ENTRY = (
-    "Printer sent my 84-page diary to HR because I nicknamed it 'HR' "
-    "as a joke, then confidently chose HR."
+    "Bank app sends $500 to my bookie every Friday because I renamed him "
+    "'Mom' so my wife won't question it."
 )
 
 # Competition gate: 200 bytes and 200 characters; keep a safety margin.
@@ -19,7 +19,14 @@ MAX_CHARS = 195
 
 
 def check_gate(text: str) -> None:
-    """Fail loudly if the entry ever drifts over the gate."""
+    """Fail loudly if the entry ever drifts over the gate.
+
+    The brief is ONE subject line, so also reject embedded newlines and
+    surrounding whitespace, which the byte/character counts alone would
+    happily let through.
+    """
+    if text != text.strip() or "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line with no outer whitespace")
     byte_count = len(text.encode("utf-8"))
     char_count = len(text)
     if byte_count > MAX_BYTES or char_count > MAX_CHARS:
